@@ -2,10 +2,10 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import type { ServiceItem } from '../../data/services';
-import { zoomIn } from '../../utils/motionVariants';
+import { zoomIn, viewportOnce } from '../../utils/motionVariants';
 import { scrollToSection } from '../../utils/scrollTo';
 
-export default function ServiceCard({ service }: { service: ServiceItem }) {
+export default function ServiceCard({ service, index = 0 }: { service: ServiceItem; index?: number }) {
   const { t } = useTranslation();
   const Icon = service.icon;
   const title = t(`services.items.${service.translationKey}.title`);
@@ -13,6 +13,10 @@ export default function ServiceCard({ service }: { service: ServiceItem }) {
   return (
     <motion.div
       variants={zoomIn}
+      initial="hidden"
+      whileInView="visible"
+      viewport={viewportOnce}
+      transition={{ delay: (index % 4) * 0.08 }}
       className="group relative overflow-hidden rounded-2xl border border-brand-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-card"
     >
       <span className="absolute bottom-0 left-0 z-10 h-1 w-0 bg-brand-red transition-all duration-500 group-hover:w-full" />

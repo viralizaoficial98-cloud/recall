@@ -45,19 +45,20 @@ export default function About() {
             </button>
           </motion.div>
 
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewportOnce}
-            variants={{ visible: { transition: { staggerChildren: 0.1 } } }}
-            className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4"
-          >
-            {stats.map((stat) => (
-              <motion.div key={stat.id} variants={fadeInUp}>
+          <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            {stats.map((stat, i) => (
+              <motion.div
+                key={stat.id}
+                variants={fadeInUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                transition={{ delay: (i % 4) * 0.08 }}
+              >
                 <StatCounter stat={stat} />
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

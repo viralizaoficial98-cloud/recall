@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { whyChooseUs } from '../../data/whyChooseUs';
-import { staggerContainer, fadeInUp, viewportOnce } from '../../utils/motionVariants';
+import { fadeInUp, viewportOnce } from '../../utils/motionVariants';
 import SectionHeading from '../SectionHeading/SectionHeading';
 
 export default function WhyChooseUs() {
@@ -15,19 +15,17 @@ export default function WhyChooseUs() {
       <div className="container-x relative">
         <SectionHeading tag={t('why.tag')} title={t('why.title')} subtitle={t('why.subtitle')} light />
 
-        <motion.div
-          variants={staggerContainer(0.08)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-        >
-          {whyChooseUs.map((item) => {
+        <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {whyChooseUs.map((item, i) => {
             const Icon = item.icon;
             return (
               <motion.div
                 key={item.id}
                 variants={fadeInUp}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportOnce}
+                transition={{ delay: (i % 4) * 0.08 }}
                 className="group rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-colors duration-300 hover:border-brand-red/50 hover:bg-white/[0.08]"
               >
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-red/15 text-brand-red transition-transform duration-300 group-hover:scale-110">
@@ -40,7 +38,7 @@ export default function WhyChooseUs() {
               </motion.div>
             );
           })}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

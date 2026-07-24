@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { processSteps } from '../../data/process';
-import { staggerContainer, fadeInUp, viewportOnce } from '../../utils/motionVariants';
+import { fadeInUp, viewportOnce } from '../../utils/motionVariants';
 import SectionHeading from '../SectionHeading/SectionHeading';
 
 export default function WorkProcess() {
@@ -12,13 +12,7 @@ export default function WorkProcess() {
       <div className="container-x">
         <SectionHeading tag={t('process.tag')} title={t('process.title')} subtitle={t('process.subtitle')} />
 
-        <motion.div
-          variants={staggerContainer(0.1)}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewportOnce}
-          className="relative mt-16"
-        >
+        <div className="relative mt-16">
           {/* connecting line: horizontal on desktop, vertical on mobile */}
           <div className="absolute left-6 top-0 hidden h-full w-px bg-brand-gray-300 sm:block lg:left-0 lg:top-10 lg:h-px lg:w-full" />
 
@@ -26,7 +20,15 @@ export default function WorkProcess() {
             {processSteps.map((step, i) => {
               const Icon = step.icon;
               return (
-                <motion.div key={step.id} variants={fadeInUp} className="relative flex gap-5 pl-16 sm:pl-16 lg:flex-col lg:items-center lg:gap-0 lg:pl-0 lg:text-center">
+                <motion.div
+                  key={step.id}
+                  variants={fadeInUp}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={viewportOnce}
+                  transition={{ delay: (i % 6) * 0.06 }}
+                  className="relative flex gap-5 pl-16 sm:pl-16 lg:flex-col lg:items-center lg:gap-0 lg:pl-0 lg:text-center"
+                >
                   <div className="absolute left-0 top-0 h-12 w-12 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-md lg:relative lg:left-auto lg:top-auto lg:mb-5 lg:h-20 lg:w-20">
                     <img
                       src={step.image}
@@ -55,7 +57,7 @@ export default function WorkProcess() {
               );
             })}
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
