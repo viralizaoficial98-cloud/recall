@@ -26,6 +26,8 @@ export default function Partners() {
               key={`${partner.id}-${i}`}
               src={partner.logo}
               alt={partner.name}
+              width={480}
+              height={220}
               loading="lazy"
               decoding="async"
               className="h-24 w-auto shrink-0 rounded-xl border border-brand-gray-200 bg-white object-contain shadow-sm grayscale transition-all duration-300 hover:grayscale-0"

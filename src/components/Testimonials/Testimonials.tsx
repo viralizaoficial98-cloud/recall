@@ -52,7 +52,7 @@ export default function Testimonials() {
                     />
                     <div className="text-left">
                       <div className="text-sm font-bold text-brand-black">{item.name}</div>
-                      <div className="text-xs text-brand-gray-500">
+                      <div className="text-xs text-brand-gray-600">
                         {pick(item.role)} · {item.company}
                       </div>
                     </div>

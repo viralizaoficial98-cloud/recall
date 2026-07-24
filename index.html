@@ -6,6 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1A1A1A" />
 
+    <!-- Preload the hero LCP image so the browser can fetch it before React mounts -->
+    <link rel="preload" as="image" href="/assets/images/hero/hero-conferencia-mobile.webp" media="(max-width: 640px)" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/images/hero/hero-conferencia-tablet.webp"
+      media="(min-width: 641px) and (max-width: 1024px)"
+    />
+    <link rel="preload" as="image" href="/assets/images/hero/hero-conferencia-desktop.webp" media="(min-width: 1025px)" />
+
     <title>RE-CALL Business & Services | Eventos Corporativos</title>
     <meta
       name="description"

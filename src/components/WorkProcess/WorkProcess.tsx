@@ -8,7 +8,7 @@ export default function WorkProcess() {
   const { t } = useTranslation();
 
   return (
-    <section id="como-trabalhamos" className="section-y bg-brand-gray-50">
+    <section className="section-y bg-brand-gray-50">
       <div className="container-x">
         <SectionHeading tag={t('process.tag')} title={t('process.title')} subtitle={t('process.subtitle')} />
 

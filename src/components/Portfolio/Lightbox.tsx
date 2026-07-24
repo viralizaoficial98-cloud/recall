@@ -73,7 +73,14 @@ export default function Lightbox({ items, index, onClose, onNavigate }: Lightbox
             onClick={(e) => e.stopPropagation()}
             className="max-h-[85vh] max-w-4xl overflow-hidden rounded-xl bg-brand-black shadow-premium"
           >
-            <img src={item.image} alt={pick(item.title)} className="max-h-[70vh] w-full object-cover" />
+            <img
+              src={item.large}
+              alt={pick(item.title)}
+              width={900}
+              height={700}
+              decoding="async"
+              className="max-h-[70vh] w-full object-cover"
+            />
             <div className="p-5 text-center">
               <h3 className="text-lg font-bold text-white">{pick(item.title)}</h3>
               <p className="mt-1 text-sm uppercase tracking-wide text-brand-red">

@@ -31,12 +31,7 @@ export default function Header() {
       }`}
     >
       <div className="container-x flex h-20 items-center justify-between">
-        <button
-          type="button"
-          onClick={() => handleNavigate('inicio')}
-          aria-label="RE-CALL Business & Services"
-          className="shrink-0"
-        >
+        <button type="button" onClick={() => handleNavigate('inicio')} className="shrink-0">
           <Logo
             variant="full"
             monochrome={solid ? false : 'light'}

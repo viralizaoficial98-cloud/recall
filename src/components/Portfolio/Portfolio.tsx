@@ -28,7 +28,7 @@ export default function Portfolio() {
   const visible = showAll ? filtered : filtered.slice(0, INITIAL_COUNT);
 
   return (
-    <section id="portfolio" className="section-y bg-white">
+    <section className="section-y bg-white">
       <div className="container-x">
         <SectionHeading tag={t('portfolio.tag')} title={t('portfolio.title')} subtitle={t('portfolio.subtitle')} />
 
@@ -69,8 +69,10 @@ export default function Portfolio() {
                 className="group relative aspect-[4/3] overflow-hidden rounded-2xl text-left shadow-sm"
               >
                 <img
-                  src={item.image}
+                  src={item.thumb}
                   alt={pick(item.title)}
+                  width={640}
+                  height={498}
                   loading="lazy"
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
