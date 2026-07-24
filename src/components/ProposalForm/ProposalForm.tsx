@@ -105,8 +105,9 @@ export default function ProposalForm() {
         >
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.name')}</label>
+              <label htmlFor="pf-name" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.name')}</label>
               <input
+                id="pf-name"
                 className={inputClass('name')}
                 value={form.name}
                 onChange={(e) => setField('name', e.target.value)}
@@ -115,8 +116,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.company')}</label>
+              <label htmlFor="pf-company" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.company')}</label>
               <input
+                id="pf-company"
                 className={inputClass('company')}
                 value={form.company}
                 onChange={(e) => setField('company', e.target.value)}
@@ -125,8 +127,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.email')}</label>
+              <label htmlFor="pf-email" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.email')}</label>
               <input
+                id="pf-email"
                 type="email"
                 className={inputClass('email')}
                 value={form.email}
@@ -136,8 +139,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.phone')}</label>
+              <label htmlFor="pf-phone" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.phone')}</label>
               <input
+                id="pf-phone"
                 type="tel"
                 className={inputClass('phone')}
                 value={form.phone}
@@ -147,8 +151,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.eventType')}</label>
+              <label htmlFor="pf-eventType" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.eventType')}</label>
               <select
+                id="pf-eventType"
                 className={inputClass('eventType')}
                 value={form.eventType}
                 onChange={(e) => setField('eventType', e.target.value)}
@@ -164,8 +169,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.eventDate')}</label>
+              <label htmlFor="pf-eventDate" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.eventDate')}</label>
               <input
+                id="pf-eventDate"
                 type="date"
                 className={inputClass('eventDate')}
                 value={form.eventDate}
@@ -175,8 +181,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.guests')}</label>
+              <label htmlFor="pf-guests" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.guests')}</label>
               <input
+                id="pf-guests"
                 type="number"
                 min={1}
                 className={inputClass('guests')}
@@ -187,8 +194,9 @@ export default function ProposalForm() {
             </div>
 
             <div>
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.location')}</label>
+              <label htmlFor="pf-location" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.location')}</label>
               <input
+                id="pf-location"
                 className={inputClass('location')}
                 value={form.location}
                 onChange={(e) => setField('location', e.target.value)}
@@ -197,8 +205,9 @@ export default function ProposalForm() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.budget')}</label>
+              <label htmlFor="pf-budget" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.budget')}</label>
               <input
+                id="pf-budget"
                 className={inputClass('budget')}
                 value={form.budget}
                 onChange={(e) => setField('budget', e.target.value)}
@@ -206,8 +215,9 @@ export default function ProposalForm() {
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.message')}</label>
+              <label htmlFor="pf-message" className="mb-1.5 block text-sm font-semibold text-brand-black">{t('form.fields.message')}</label>
               <textarea
+                id="pf-message"
                 rows={4}
                 className={inputClass('message')}
                 value={form.message}

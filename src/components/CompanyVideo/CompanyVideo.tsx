@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { Volume2, VolumeX, Play, Pause, Clapperboard } from 'lucide-react';
@@ -9,10 +9,41 @@ const VIDEO_SRC = '/assets/video-apresentacao-recall.mp4';
 
 export default function CompanyVideo() {
   const { t } = useTranslation();
+  const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [videoAvailable, setVideoAvailable] = useState(true);
   const [muted, setMuted] = useState(true);
-  const [playing, setPlaying] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  // The <video> (and its network request) only mounts once the section gets close to the viewport.
+  const [shouldMount, setShouldMount] = useState(false);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMount(true);
+          videoRef.current?.play().catch(() => undefined);
+        } else {
+          videoRef.current?.pause();
+        }
+      },
+      { rootMargin: '200px 0px', threshold: 0.15 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // The <video> only exists in the DOM once shouldMount flips true; kick off
+  // playback right after it mounts (the observer's own play() call above
+  // fires too early, before the element exists).
+  useEffect(() => {
+    if (shouldMount) {
+      videoRef.current?.play().catch(() => undefined);
+    }
+  }, [shouldMount]);
 
   const toggleMute = () => {
     if (!videoRef.current) return;
@@ -32,11 +63,12 @@ export default function CompanyVideo() {
   };
 
   return (
-    <section id="video" className="section-y bg-brand-gray-50">
+    <section className="section-y bg-brand-gray-50">
       <div className="container-x">
         <SectionHeading tag={t('video.tag')} title={t('video.title')} subtitle={t('video.description')} />
 
         <motion.div
+          ref={containerRef}
           variants={zoomOut}
           initial="hidden"
           whileInView="visible"
@@ -44,23 +76,42 @@ export default function CompanyVideo() {
           className="relative mx-auto mt-12 aspect-video w-full max-w-5xl overflow-hidden rounded-2xl bg-brand-black shadow-premium"
         >
           {videoAvailable ? (
-            <video
-              ref={videoRef}
-              className="h-full w-full object-cover"
-              autoPlay
-              muted
-              loop
-              playsInline
-              poster="/assets/images/video/video-poster.webp"
-              onError={() => setVideoAvailable(false)}
-            >
-              <source src={VIDEO_SRC} type="video/mp4" />
-            </video>
+            <>
+              {shouldMount && (
+                <video
+                  ref={videoRef}
+                  className="h-full w-full object-cover"
+                  muted
+                  loop
+                  playsInline
+                  preload="none"
+                  poster="/assets/images/video/video-poster.webp"
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                  onError={() => setVideoAvailable(false)}
+                >
+                  <source src={VIDEO_SRC} type="video/mp4" />
+                </video>
+              )}
+              {!shouldMount && (
+                <img
+                  src="/assets/images/video/video-poster.webp"
+                  alt={t('video.title')}
+                  width={1920}
+                  height={1080}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </>
           ) : (
             <div className="relative h-full w-full">
               <img
                 src="/assets/images/video/video-poster.webp"
                 alt={t('video.title')}
+                width={1920}
+                height={1080}
                 loading="lazy"
                 decoding="async"
                 className="h-full w-full object-cover"
@@ -72,7 +123,7 @@ export default function CompanyVideo() {
             </div>
           )}
 
-          {videoAvailable && (
+          {videoAvailable && shouldMount && (
             <div className="absolute bottom-4 right-4 flex gap-2 sm:bottom-6 sm:right-6">
               <button
                 type="button"

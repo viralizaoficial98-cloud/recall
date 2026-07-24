@@ -1,15 +1,29 @@
 import { useEffect, useState } from 'react';
 
+/** Runs `onScroll` at most once per animation frame to keep scroll listeners cheap on mobile. */
+function useRafScrollListener(onScroll: () => void) {
+  useEffect(() => {
+    let ticking = false;
+    const handler = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        onScroll();
+        ticking = false;
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', handler, { passive: true });
+    return () => window.removeEventListener('scroll', handler);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
 /** Returns true once the page has scrolled past `threshold` px. */
 export function useScrolled(threshold = 40) {
   const [scrolled, setScrolled] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > threshold);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [threshold]);
+  useRafScrollListener(() => setScrolled(window.scrollY > threshold));
 
   return scrolled;
 }
@@ -18,16 +32,11 @@ export function useScrolled(threshold = 40) {
 export function useScrollProgress() {
   const [progress, setProgress] = useState(0);
 
-  useEffect(() => {
-    const onScroll = () => {
-      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
-      const max = scrollHeight - clientHeight;
-      setProgress(max > 0 ? (scrollTop / max) * 100 : 0);
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  useRafScrollListener(() => {
+    const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+    const max = scrollHeight - clientHeight;
+    setProgress(max > 0 ? (scrollTop / max) * 100 : 0);
+  });
 
   return progress;
 }

@@ -41,7 +41,7 @@ export default function Contact() {
   ].filter((s) => s.href);
 
   return (
-    <section id="contactos" className="section-y bg-white">
+    <section className="section-y bg-white">
       <div className="container-x">
         <SectionHeading tag={t('contact.tag')} title={t('contact.title')} subtitle={t('contact.subtitle')} />
 
@@ -118,6 +118,7 @@ export default function Contact() {
               <div className="mt-4 space-y-3">
                 <input
                   required
+                  aria-label={t('contact.quickForm.name')}
                   placeholder={t('contact.quickForm.name')}
                   value={quick.name}
                   onChange={(e) => setQuick((p) => ({ ...p, name: e.target.value }))}
@@ -126,6 +127,7 @@ export default function Contact() {
                 <input
                   required
                   type="email"
+                  aria-label={t('contact.quickForm.email')}
                   placeholder={t('contact.quickForm.email')}
                   value={quick.email}
                   onChange={(e) => setQuick((p) => ({ ...p, email: e.target.value }))}
@@ -134,6 +136,7 @@ export default function Contact() {
                 <textarea
                   required
                   rows={3}
+                  aria-label={t('contact.quickForm.message')}
                   placeholder={t('contact.quickForm.message')}
                   value={quick.message}
                   onChange={(e) => setQuick((p) => ({ ...p, message: e.target.value }))}
