@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { MotionConfig } from 'framer-motion';
 import Preloader from './components/Preloader/Preloader';
 import ScrollProgress from './components/ScrollProgress/ScrollProgress';
 import Header from './components/Header/Header';
@@ -25,7 +26,7 @@ export default function App() {
   }, [t, i18n.language]);
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <Preloader visible={loading} />
       <ScrollProgress />
       <Header />
@@ -36,6 +37,6 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
-    </>
+    </MotionConfig>
   );
 }
