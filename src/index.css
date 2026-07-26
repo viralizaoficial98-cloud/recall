@@ -114,6 +114,18 @@
   }
 }
 
+/* Pause the partners marquee on real mouse hover only. Gating behind
+   (hover: hover) and (pointer: fine) keeps touch devices out of this rule
+   entirely -- mobile browsers apply a synthetic, sticky :hover on tap with
+   no matching "leave" event, which would otherwise freeze the animation
+   permanently the first time a user's finger crosses the carousel while
+   scrolling the page. */
+@media (hover: hover) and (pointer: fine) {
+  .marquee-wrap:hover .animate-marquee {
+    animation-play-state: paused;
+  }
+}
+
 /* Swiper pagination brand styling */
 .swiper-pagination-bullet {
   background: #bbbbbb;
