@@ -32,7 +32,7 @@ export default function Logo({ className = '', variant = 'full', monochrome = fa
   }
 
   return (
-    <svg viewBox="0 0 980 260" className={className} role="img" aria-label="RE-CALL Business & Services, Lda">
+    <svg viewBox="0 0 980 234" className={className} role="img" aria-label="RE-CALL">
       <circle cx="150" cy="38" r="34" fill={red} />
       <path d="M118 38 L178 22 L178 54 Z" fill={white} />
       <circle cx="204" cy="50" r="28" fill={dark} />
@@ -45,38 +45,12 @@ export default function Logo({ className = '', variant = 'full', monochrome = fa
       />
       <circle cx="76" cy="196" r="10" fill={white} />
 
-      <text x="228" y="150" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="108" fill={red} letterSpacing="1">
+      <text x="228" y="168" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="108" fill={red} letterSpacing="1">
         RE-
       </text>
-      <text x="410" y="150" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="108" fill={dark} letterSpacing="1">
+      <text x="410" y="168" fontFamily="Montserrat, sans-serif" fontWeight="800" fontSize="108" fill={dark} letterSpacing="1">
         CALL
       </text>
-
-      <text
-        x="228"
-        y="196"
-        fontFamily="Montserrat, sans-serif"
-        fontWeight="700"
-        fontSize="30"
-        fill={dark}
-        letterSpacing="4"
-      >
-        BUSINESS &amp; SERVICES, LDA
-      </text>
-
-      <line x1="228" y1="222" x2="300" y2="222" stroke={red} strokeWidth="2" />
-      <text
-        x="316"
-        y="230"
-        fontFamily="Montserrat, sans-serif"
-        fontWeight="600"
-        fontSize="22"
-        fill={red}
-        letterSpacing="5"
-      >
-        EVENTOS CORPORATIVOS
-      </text>
-      <line x1="716" y1="222" x2="788" y2="222" stroke={red} strokeWidth="2" />
     </svg>
   );
 }
