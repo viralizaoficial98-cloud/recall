@@ -16,11 +16,11 @@ export default function Partners() {
         </motion.div>
       </div>
 
-      <div className="group relative mt-12 overflow-hidden">
+      <div className="marquee-wrap relative mt-12 overflow-hidden">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-gray-50 to-transparent sm:w-28" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-gray-50 to-transparent sm:w-28" />
 
-        <div className="flex w-max animate-marquee gap-14 group-hover:[animation-play-state:paused]">
+        <div className="flex w-max animate-marquee gap-14">
           {loop.map((partner, i) => (
             <img
               key={`${partner.id}-${i}`}
